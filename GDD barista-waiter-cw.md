@@ -21,15 +21,15 @@ Mini-game web *First-Person POV* berdurasi 2–3 menit di mana pemain merasakan 
 
 ### 2.1 Macro Loop (Alur 1 Sesi)
 
-1. Pemain memilih Mode (**Solo**) dan **Shift** (Pagi / Siang / Malam).
+1. Pemain memilih (**Mulai Bermain**) dan **Shift** (Pagi / Siang / Malam).
 2. Ronde dimulai (durasi 120–150 detik).
 3. Pesanan masuk terus-menerus dari kasir → Barista meracik → Taruh di *Counter* → Waiter mengantar ke meja pelanggan → Skor & *Combo* bertambah.
 4. Ronde berakhir saat waktu habis (Menang jika skor mencapai minimal Bintang 1) atau Hati Kafe habis (Kalah).
 5. Layar Hasil menampilkan Bintang (1–3), rincian performa, *badge* lucu, dan opsi **Main Lagi**.
 
-### 2.2 Alur Estafet Mode Solo
+### 2.2 Alur Estafet
 
-| Aspek | Spesifikasi Mode Solo |
+| Aspek | Spesifikasi |
 | :--- | :--- |
 | **Mekanisme Peran** | **Estafet 1-Pesanan:** Pemain mulai sebagai Barista → setelah 1 pesanan selesai dan ditaruh di *Counter*, kamera otomatis bertransisi (animasi berbalik badan 0.6 detik) ke POV Waiter → setelah pesanan sampai di meja, kamera kembali ke Barista (0.6 detik). |
 | **Timer Pesanan** | *Timer* kesabaran pelanggan berdurasi dasar 30 detik per struk dan berjalan dengan kecepatan `0.85x` sebagai kompensasi waktu transisi kamera. |
@@ -68,7 +68,7 @@ Kamera menghadap ke meja bar dari sudut pandang mata Barista. Tangan virtual (*s
   * **Tengah:** Gelas kerja aktif dengan garis indikator takaran transparan.
   * **Bawah:** Barisan bahan (Mesin Espresso, Teko Susu, Wadah Air, Sirup/Topping, Wadah Es Batu, Sendok/Shaker).
 * **Tiga Jenis *Micro-Game* Meracik (Target waktu 3–5 detik per gelas):**
-  1. **Tuang Cairan (*Hold & Release*):** Tahan tombol/bahan untuk menuang ke dalam gelas. Cairan naik dengan kecepatan konstan. Pemain harus melepas tepat di dalam **Zona Hijau (Target)**.
+  1. **Tuang Cairan (*Hold & Release*):** Tahan tombol/bahan untuk menuang ke dalam gelas. Khusus bahan **Espresso**, mesin espresso sudah siap pakai—pemain cukup menahan tombol Mesin Espresso hingga cairan kopi langsung mengucur ke gelas. Cairan naik dengan kecepatan konstan dan pemain harus melepas tepat di dalam **Zona Hijau (Target)**.
      * *Tepat di tengah zona:* **Perfect** (100% poin bahan).
      * *Di pinggir zona:* **Good** (70% poin bahan).
      * *Kurang atau melewati garis:* **Tumpah/Salah** (animasi cipratan di meja, 20% poin bahan).
@@ -111,7 +111,7 @@ Setiap Shift terbuka sejak awal agar pemain bisa langsung memilih tingkat kesuli
 | **Target Pemain** | Orang Tua, Anak, Pemula | Semua Kalangan | Pemain Berpengalaman / Kejar Skor |
 | **Durasi Sesi** | 120 detik | 135 detik | 150 detik |
 | **Sistem Hati (Nyawa)** | Nonaktif (Tidak bisa kalah di tengah jalan) | 4 Hati | 3 Hati |
-| **Interval Pesanan Masuk** | Tiap 9 detik | Tiap 6.5 detik | Tiap 5 detik |
+| **Interval Pesanan Masuk** | Tiap 9 detik | Tiap 7.5 detik | Tiap 6 detik |
 | **Variasi Menu** | 3 Menu Dasar (Tanpa catatan khusus) | 5 Menu (+ Catatan *Less Ice / Extra Shot*) | 6 Menu (+ Catatan Khusus Lengkap) |
 | **Kecepatan Jalan Waiter** | 1.0x (Rintangan jarang) | 1.25x (Rintangan sedang) | 1.5x (Rintangan padat + Pelanggan lewat) |
 | **Target Skor (Bintang 1 / 2 / 3)** | 800 / 1400 / 2000 | 1200 / 2100 / 3000 | 1600 / 2800 / 4000 |
@@ -190,7 +190,7 @@ $$
 
 ### 7.1 Gaya Visual
 
-* **Style:** *Cozy Modern Cafe 2.5D* (ilustrasi *vector* bersih dengan *shading* lembut dan warna hangat khas kafe modern).
+* **Style:** *Cozy Modern Cafe* — **2D Sprite dengan Perspektif 2.5D** (*pseudo-3D* melalui teknik *layering* di meja bar dan *scaling* perspektif di lorong Waiter, dengan ilustrasi *vector* bersih dan *shading* lembut agar tetap ringan di web).
 * **Kontras & Keterbacaan:** Garis batas tuang cairan, ikon nomor meja, dan rintangan harus memiliki warna kontras tinggi agar mudah dilihat oleh orang tua maupun anak-anak di layar HP yang terang.
 * **Standar Teknis Aset Web:** Format **WebP** (transparan untuk *sprite*), ukuran maksimal 150 KB per latar belakang dan di bawah 40 KB per *sprite*. Semua *sprite* gelas wajib memakai ukuran kanvas identik (misal `512x512 px`) dengan titik *anchor* di tengah bawah agar mudah diganti secara dinamis.
 
@@ -199,9 +199,9 @@ $$
 | Kategori | Daftar Aset yang Dibutuhkan | Jumlah Estimasi |
 | :--- | :--- | :--- |
 | **Background** | Latar Meja Bar POV (dengan jendela *counter*), Latar Ruang Kafe POV (dengan perspektif 3 jalur *looping*), Latar Home. | 3 aset |
-| **Barista Props** | Gelas transparan (kosong + *mask* cairan), *Sprite* warna cairan (Espresso, Air, Susu, Matcha, Cokelat, Teh, Gula Aren), Es batu, Sirup Karamel, Irisan Lemon, Sendok/Shaker, Tangan POV (diam, menuang, mengaduk). | 17 aset |
+| **Barista Props** | Gelas transparan (kosong + *mask* cairan), Mesin Espresso (idle & menyeduh + kucuran/uap), *Sprite* warna cairan (Espresso, Air, Susu, Matcha, Cokelat, Teh, Gula Aren), Es batu, Sirup Karamel, Irisan Lemon, Sendok/Shaker, Tangan POV (diam, menuang, mengaduk). | 19 aset |
 | **Waiter Props** | Nampan POV (miring kiri, lurus, miring kanan), Gelas jadi versi mini (6 menu), Rintangan (Kursi, Tanda Lantai Basah, 2 variasi Pelanggan lewat), Meja Pelanggan. | 13 aset |
-| **Karakter & Ekspresi** | 3–4 Avatar Pelanggan (Mahasiswa, Ibu/Bapak, Anak) masing-masing dengan 3 ekspresi (*Senang*, *Menunggu/Kesal*, *Kocak/Kaget*). | 12 aset |
+| **Karakter & Ekspresi** | 3–4 Avatar Pelanggan masing-masing dengan 2 ekspresi (*Senang*, *Menunggu dan Kesal*). | 12 aset |
 | **UI & VFX** | Struk pesanan, Ikon Bintang (aktif/mati), Ikon Hati, *Balance Meter*, Efek percikan tumpah, Efek uap/kilau *Perfect*. | 12 aset |
 
 ---
